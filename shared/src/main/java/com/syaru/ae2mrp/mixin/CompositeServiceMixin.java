@@ -110,10 +110,10 @@ public abstract class CompositeServiceMixin implements CompositeServiceAccess {
     for (var key : controls.keySet())
       if (((CraftingService) (Object) this).canEmitFor(key))
         throw new IllegalArgumentException("COMPOSITE_EMITTER_CONFLICT");
-    if (com.syaru.ae2mrp.platform.PlannerConfig.useAco()) {
-      com.syaru.ae2mrp.compat.AcoVmAccess.requireAvailable();
-      return null;
-    }
+    // ACO 3 plans only its own API v5 and command orders, under the composite policy; terminal
+    // orders keep this calculation on either backend, so the controls always hold.
+    if (com.syaru.ae2mrp.platform.PlannerConfig.useAco())
+      com.syaru.ae2mrp.compat.AcoV5PolicyBridge.requireRegistered();
     if (amount.bitLength() > 63)
       throw new IllegalArgumentException("COMPOSITE_WIDE_PLANNING_UNSUPPORTED");
     var job =

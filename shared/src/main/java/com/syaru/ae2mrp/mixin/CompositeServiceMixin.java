@@ -110,9 +110,12 @@ public abstract class CompositeServiceMixin implements CompositeServiceAccess {
     for (var key : controls.keySet())
       if (((CraftingService) (Object) this).canEmitFor(key))
         throw new IllegalArgumentException("COMPOSITE_EMITTER_CONFLICT");
+    // The composite policy says a STRICT split in full: ACO plans such an order. An ADAPTIVE control
+    // probes each route's capacity, which contract 4 cannot, so its orders keep this calculation.
+    // An order ACO hands back to AE2 still meets the controls in CompositeCalculationMixin.
     if (com.syaru.ae2mrp.platform.PlannerConfig.useAco()) {
-      com.syaru.ae2mrp.compat.AcoVmAccess.requireAvailable();
-      return null;
+      com.syaru.ae2mrp.compat.AcoV5PolicyBridge.requireRegistered();
+      if (com.syaru.ae2mrp.compat.CompositePolicySession.exact(controls.values())) return null;
     }
     if (amount.bitLength() > 63)
       throw new IllegalArgumentException("COMPOSITE_WIDE_PLANNING_UNSUPPORTED");

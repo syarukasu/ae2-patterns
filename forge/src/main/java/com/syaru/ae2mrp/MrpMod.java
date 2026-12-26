@@ -92,6 +92,9 @@ public final class MrpMod {
     TABS.register(bus);
     bus.addListener(
         (net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) ->
+            event.enqueueWork(com.syaru.ae2mrp.compat.AcoV5PolicyBridge::registerIfAvailable));
+    bus.addListener(
+        (net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) ->
             event.enqueueWork(
                 () ->
                     appeng.api.features.GridLinkables.register(

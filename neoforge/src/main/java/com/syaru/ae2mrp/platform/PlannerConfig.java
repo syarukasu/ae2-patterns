@@ -11,7 +11,7 @@ public final class PlannerConfig {
     var builder = new ModConfigSpec.Builder();
     BACKEND =
         builder
-            .comment("Composite planning backend. ACO requires its supported native VM.")
+            .comment("Composite planning backend. ACO requires ACO 3.0.0+ with API v5.")
             .defineEnum("plannerBackend", PlannerBackend.AE2);
     SPEC = builder.build();
   }

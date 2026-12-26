@@ -87,6 +87,11 @@ public final class CompositePolicySession {
     return new CompositePolicySession(rules, candidates);
   }
 
+  /** Whether the policy says every one of {@code controls} in full: their splits probe no capacity. */
+  public static boolean exact(java.util.Collection<ControlPattern> controls) {
+    return controls.stream().allMatch(c -> c.definition().mode() == DistributionMode.STRICT);
+  }
+
   /** Whether {@code pattern} makes a controlled output or something a controlled output needs. */
   public boolean blocksAggregate(Object pattern) {
     return pattern instanceof IPatternDetails details && blocked.contains(details);

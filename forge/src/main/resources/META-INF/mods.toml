@@ -4,7 +4,7 @@ license="LGPL-3.0-only"
 issueTrackerURL="https://github.com/syarukasu/ae2-patterns/issues"
 [[mods]]
 modId="ae2mrp"
-version="0.1.3"
+version="0.1.4"
 displayName="AE2 Patterns"
 logoFile="assets/ae2mrp/textures/item/encoded_composite_pattern.png"
 logoBlur=false
